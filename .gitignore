@@ -1,0 +1,21 @@
+node_modules/
+dist/
+android/app/build/
+android/.gradle/
+android/build/
+*.apk
+.DS_Store
+.alethe/
+.claude/
+
+# Assinatura de release do Android
+keystore.properties
+*.jks
+*.keystore
+android/keystore.properties
+
+# Saídas locais
+coverage/
+playwright-report/
+test-results/
+docs/capturas-android/erro.png
