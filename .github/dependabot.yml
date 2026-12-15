@@ -4,6 +4,14 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      capacitor:
+        patterns:
+          - "@capacitor/*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
   - package-ecosystem: gradle
     directory: /android
     schedule:
