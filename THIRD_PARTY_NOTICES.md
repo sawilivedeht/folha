@@ -21,7 +21,7 @@ manter este arquivo junto, porque:
 | Componente | Versão | Licença | Copyright | Onde entra |
 | --- | --- | --- | --- | --- |
 | [pdfjs-dist](https://github.com/mozilla/pdf.js) (PDF.js) | 6.5.438 | Apache-2.0 | Copyright 2024 Mozilla Foundation | chunk `pdf-*.js` e worker `pdf.worker.min-*.mjs`, carregados só ao importar um PDF |
-| [fflate](https://github.com/101arrowz/fflate) | 0.8.3 | MIT | Copyright (c) 2026 Arjun Barrett | chunk `epub-*.js` (descompactar EPUB) |
+| [fflate](https://github.com/101arrowz/fflate) | 0.8.4 | MIT | Copyright (c) 2026 Arjun Barrett | chunk `epub-*.js` (descompactar EPUB) |
 | [@capacitor/core](https://github.com/ionic-team/capacitor) | 8.6.2 | MIT | Copyright (c) 2017-present Drifty Co. | bundle principal |
 | [@capacitor/app](https://github.com/ionic-team/capacitor-plugins) | 8.1.2 | MIT | Copyright 2020-present Ionic | bundle principal e código nativo do APK |
 | [@capacitor/status-bar](https://github.com/ionic-team/capacitor-plugins) | 8.0.4 | MIT | Copyright 2020-present Ionic | bundle principal e código nativo do APK |

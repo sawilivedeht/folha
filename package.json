@@ -18,7 +18,7 @@
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/status-bar": "^8.0.4",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
@@ -29,7 +29,7 @@
     "happy-dom": "^21.0.4",
     "pdf-lib": "^1.17.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "private": true

@@ -28,7 +28,11 @@ test.describe('Desempenho', () => {
     await page.locator('.reader-toc-item', { hasText: 'Capítulo 2' }).click();
     await expect(page.locator('.reader-sheet-overlay.is-open')).toHaveCount(0);
     await esperarLeitor(page);
-    for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
+    const { total: totalCap2 } = await estado(page);
+    // Avança para o meio do capítulo preservando folga para 50 viradas síncronas dentro dele
+    // (métricas de fonte variam entre sistemas, como no tablet no Ubuntu do CI).
+    const avancoInicial = Math.min(30, Math.max(1, totalCap2 - 51));
+    for (let i = 0; i < avancoInicial; i++) await page.keyboard.press('ArrowRight');
     const [id] = await lerIndexedDB<string[]>(page, 'meta');
     const alvo = await estado(page);
     await expect
@@ -68,19 +72,29 @@ test.describe('Desempenho', () => {
         }),
     );
 
-    // 50 viradas seguidas: cada uma medida do keydown até o quadro seguinte pintado.
+    // 50 viradas seguidas dentro do capítulo: cada uma medida do keydown até o quadro seguinte pintado.
     const tempos = await page.evaluate(async () => {
       const raf = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+      const lerPagina = () => {
+        const txt = document.querySelector('.reader-status-page')?.textContent ?? '';
+        const m = txt.match(/Pág\. (\d+) de (\d+)/);
+        return { txt, atual: m ? Number(m[1]) : 0, total: m ? Number(m[2]) : 0 };
+      };
       const out: number[] = [];
       await raf();
+      let direcao: 'ArrowRight' | 'ArrowLeft' = 'ArrowRight';
       for (let i = 0; i < 50; i++) {
-        const antes = document.querySelector('.reader-status-page')!.textContent;
+        const antes = lerPagina();
+        if (direcao === 'ArrowRight' && antes.total > 1 && antes.atual >= antes.total) direcao = 'ArrowLeft';
+        else if (direcao === 'ArrowLeft' && antes.atual <= 1) direcao = 'ArrowRight';
         const t = performance.now();
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: direcao, bubbles: true, cancelable: true }));
         void document.querySelector<HTMLElement>('.reader-columns')!.getBoundingClientRect(); // força o layout
         await raf();
         out.push(performance.now() - t);
-        if (document.querySelector('.reader-status-page')!.textContent === antes) throw new Error(`a página não mudou na virada ${i}`);
+        if ((document.querySelector('.reader-status-page')?.textContent ?? '') === antes.txt) {
+          throw new Error(`a página não mudou na virada ${i} (${antes.txt}, ${direcao})`);
+        }
       }
       return out;
     });
